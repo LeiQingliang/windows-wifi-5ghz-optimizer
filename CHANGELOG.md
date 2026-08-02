@@ -6,7 +6,16 @@ All notable changes are documented here. The project follows [Semantic Versionin
 
 No unreleased changes.
 
+## [4.1.1] - 2026-08-02
+
+### Fixed
+
+- Capture successful native command stderr under Windows PowerShell 5.1 without treating progress output as a terminating publisher failure.
+- Add an offline regression fixture covering native success, allowed failure, hard failure and caller error-preference restoration.
+
 ## [4.1.0] - 2026-08-02
+
+This source tag was not published as a GitHub Release. Version 4.1.1 supersedes it after a publisher-only Windows PowerShell stderr handling defect was found before any Release draft was created.
 
 ### Added
 
@@ -35,5 +44,6 @@ No unreleased changes.
 - The power-management setting is deliberately skipped on Modern Standby systems.
 - Hosted CI validates parsing, mocks and byte contracts; it is not physical Windows 10/11 WiFi hardware coverage.
 
-[Unreleased]: https://github.com/LeiQingliang/windows-wifi-5ghz-optimizer/compare/v4.1.0...HEAD
+[Unreleased]: https://github.com/LeiQingliang/windows-wifi-5ghz-optimizer/compare/v4.1.1...HEAD
+[4.1.1]: https://github.com/LeiQingliang/windows-wifi-5ghz-optimizer/releases/tag/v4.1.1
 [4.1.0]: https://github.com/LeiQingliang/windows-wifi-5ghz-optimizer/releases/tag/v4.1.0

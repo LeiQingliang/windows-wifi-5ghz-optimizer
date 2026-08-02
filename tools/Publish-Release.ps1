@@ -14,8 +14,15 @@ function Invoke-NativeChecked {
         [Parameter(Mandatory = $true)][string[]]$Arguments,
         [switch]$AllowFailure
     )
-    $lines = @(& $FilePath @Arguments 2>&1 | ForEach-Object { [string]$_ })
-    $exitCode = $LASTEXITCODE
+    $previousErrorPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        $lines = @(& $FilePath @Arguments 2>&1 | ForEach-Object { [string]$_ })
+        $exitCode = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $previousErrorPreference
+    }
     $result = [pscustomobject]@{ ExitCode = $exitCode; Output = ($lines -join "`n") }
     if (-not $AllowFailure -and $exitCode -ne 0) {
         $safeMessage = if ($lines.Count -gt 0) { $lines -join "`n" } else { 'No diagnostic output.' }

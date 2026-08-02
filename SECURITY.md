@@ -6,7 +6,8 @@ Only the latest published GitHub Release is supported with security fixes. Files
 
 | Version | Supported |
 | --- | --- |
-| 4.1.0 (latest) | Yes |
+| 4.1.1 (latest) | Yes |
+| 4.1.0 source tag | No |
 | Every other version | No |
 
 ## Reporting a vulnerability

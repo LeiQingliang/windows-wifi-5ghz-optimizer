@@ -2,7 +2,7 @@
 param(
     [string]$SourceDirectory,
     [string]$OutputDirectory,
-    [string]$Version = '4.1.0'
+    [string]$Version = '4.1.1'
 )
 
 $ErrorActionPreference = 'Stop'
