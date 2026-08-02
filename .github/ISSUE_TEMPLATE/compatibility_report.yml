@@ -1,0 +1,68 @@
+name: Adapter compatibility report
+description: Report a successful result or safe skip for a specific adapter/driver.
+title: "[Compatibility]: "
+labels: [compatibility]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include SSIDs, MAC addresses, IP addresses or full PnP instance IDs.
+  - type: input
+    id: version
+    attributes:
+      label: Release version
+      placeholder: v4.1.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows edition, build and display language
+    validations:
+      required: true
+  - type: input
+    id: adapter
+    attributes:
+      label: Adapter model
+    validations:
+      required: true
+  - type: input
+    id: driver
+    attributes:
+      label: Driver version
+    validations:
+      required: true
+  - type: dropdown
+    id: band_result
+    attributes:
+      label: Preferred-band result
+      options:
+        - Changed and verified
+        - Already preferred 5 GHz
+        - Safely skipped as unsupported or ambiguous
+        - Failed and rolled back
+    validations:
+      required: true
+  - type: dropdown
+    id: power_result
+    attributes:
+      label: Power-setting result
+      options:
+        - Changed and verified
+        - Already disabled
+        - Skipped for Modern Standby
+        - Safely skipped for another reason
+        - Failed and rolled back
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional sanitized details
+      description: Describe the displayed driver property/value without personal identifiers.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I removed SSIDs and other personal/device identifiers.
+          required: true

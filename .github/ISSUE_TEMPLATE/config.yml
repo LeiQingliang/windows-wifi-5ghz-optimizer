@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private security report
+    url: https://github.com/LeiQingliang/windows-wifi-5ghz-optimizer/security/advisories/new
+    about: Report command injection, privilege-boundary, wrong-device, rollback or release-integrity vulnerabilities privately.
+  - name: Support and privacy guidance
+    url: https://github.com/LeiQingliang/windows-wifi-5ghz-optimizer/blob/main/SUPPORT.md
+    about: Read this before sharing logs or device information.

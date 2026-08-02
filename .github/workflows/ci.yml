@@ -1,0 +1,45 @@
+name: Offline safety QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: safety-qa-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-qa:
+    name: Windows ${{ matrix.os }} / PowerShell ${{ matrix.arch }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+        arch: [x64, x86]
+    steps:
+      - name: Checkout audited bytes
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Run offline release gate
+        shell: powershell
+        env:
+          TEST_ARCH: ${{ matrix.arch }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $powerShell = if ($env:TEST_ARCH -eq 'x86') {
+            Join-Path $env:SystemRoot 'SysWOW64\WindowsPowerShell\v1.0\powershell.exe'
+          } else {
+            Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+          }
+          & $powerShell -NoLogo -NoProfile -ExecutionPolicy Bypass -File '.\tests\Test-Release.ps1'
+          if ($LASTEXITCODE -ne 0) { throw "Offline release gate failed with exit code $LASTEXITCODE." }

@@ -1,0 +1,10 @@
+.release/
+TestResults/
+*.tmp
+*.bak
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/

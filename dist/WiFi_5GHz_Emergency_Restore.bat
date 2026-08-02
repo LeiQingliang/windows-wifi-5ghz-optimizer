@@ -1,0 +1,81 @@
+@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+set "COR_ENABLE_PROFILING="
+set "COR_PROFILER="
+set "COR_PROFILER_PATH="
+set "COR_PROFILER_PATH_32="
+set "COR_PROFILER_PATH_64="
+set "COR_PROFILER_PATH_ARM32="
+set "COR_PROFILER_PATH_ARM64="
+set "CORECLR_ENABLE_PROFILING="
+set "CORECLR_PROFILER="
+set "CORECLR_PROFILER_PATH="
+set "CORECLR_PROFILER_PATH_32="
+set "CORECLR_PROFILER_PATH_64="
+set "CORECLR_PROFILER_PATH_ARM32="
+set "CORECLR_PROFILER_PATH_ARM64="
+set "DOTNET_ENABLE_PROFILING="
+set "DOTNET_PROFILER="
+set "DOTNET_PROFILER_PATH="
+set "DOTNET_PROFILER_PATH_32="
+set "DOTNET_PROFILER_PATH_64="
+set "DOTNET_PROFILER_PATH_ARM32="
+set "DOTNET_PROFILER_PATH_ARM64="
+set "DOTNET_STARTUP_HOOKS="
+set "DOTNET_DiagnosticPorts="
+set "DOTNET_DefaultDiagnosticPortSuspend="
+set "DOTNET_ADDITIONAL_DEPS="
+set "DOTNET_SHARED_STORE="
+set "DOTNET_SERVICING="
+set "DOTNET_HOST_PATH="
+set "DOTNET_ROOT="
+set "DOTNET_ROOT_X86="
+set "DOTNET_ROOT_X64="
+set "DOTNET_ROOT_ARM64="
+set "DOTNET_ROOT(x86)="
+set "APPDOMAIN_MANAGER_ASM="
+set "APPDOMAIN_MANAGER_TYPE="
+set "APPDOMAIN_MANAGER_CONFIG_FILE="
+set "COMPLUS_VERSION="
+set "COMPLUS_DefaultVersion="
+set "COMPLUS_OnlyUseLatestCLR="
+set "COMPLUS_ApplicationMigrationRuntimeActivationConfigPath="
+set "COMPLUS_InstallRoot="
+set "COMPLUS_InstallRootArm64="
+set "COMPLUS_ProfAPI_ProfilerCompatibilitySetting="
+set "COMPLUS_AltJit="
+set "COMPLUS_AltJitName="
+set "COMPLUS_AltJitNgen="
+set "COMPLUS_JitName="
+set "COMPLUS_NGen_JitName="
+set "COMPLUS_GCName="
+set "COMPLUS_developerInstallation="
+set "DEVPATH="
+set "PSModulePath="
+set "PSExecutionPolicyPreference="
+ver >nul
+set COR_ >nul 2>&1
+if not errorlevel 1 exit /b 1
+ver >nul
+set COMPLUS_ >nul 2>&1
+if not errorlevel 1 exit /b 1
+ver >nul
+set APPDOMAIN_ >nul 2>&1
+if not errorlevel 1 exit /b 1
+set "MAIN=%~dp0WiFi_5GHz_OneClick_Optimizer.bat"
+set "EXPECTED_SHA256=AA49F19C12F71CAE92A016BEA0E390519F107FAC7E1679EBCB487BB5592135A1"
+set "CMD_APPDIR=%__APPDIR__%"
+set "PS_EXE="
+if /I "%CMD_APPDIR:~-9%"=="System32\" set "PS_EXE=%CMD_APPDIR%WindowsPowerShell\v1.0\powershell.exe"
+if /I "%CMD_APPDIR:~-9%"=="SysWOW64\" set "PS_EXE=%CMD_APPDIR:~0,-9%Sysnative\WindowsPowerShell\v1.0\powershell.exe"
+if not defined PS_EXE exit /b 1
+if not exist "%PS_EXE%" exit /b 1
+for %%I in ("%CMD_APPDIR%..") do set "SystemRoot=%%~fI"
+set "windir=%SystemRoot%"
+set "ComSpec=%CMD_APPDIR%cmd.exe"
+set "PATH=%CMD_APPDIR%;%SystemRoot%;%SystemRoot%\System32\Wbem;%SystemRoot%\System32\WindowsPowerShell\v1.0"
+set "PATHEXT=.COM;.EXE;.BAT;.CMD"
+cd /d "%CMD_APPDIR%" || exit /b 1
+set "RUNNER_TEMPLATE_B64=JABQAFMATQBvAGQAdQBsAGUAQQB1AHQAbwBMAG8AYQBkAGkAbgBnAFAAcgBlAGYAZQByAGUAbgBjAGUAPQAnAE4AbwBuAGUAJwAKACQAZQBuAHYAOgBQAFMATQBvAGQAdQBsAGUAUABhAHQAaAA9AFsASQBPAC4AUABhAHQAaABdADoAOgBDAG8AbQBiAGkAbgBlACgAJABQAFMASABPAE0ARQAsACcATQBvAGQAdQBsAGUAcwAnACkACgAkAEUAcgByAG8AcgBBAGMAdABpAG8AbgBQAHIAZQBmAGUAcgBlAG4AYwBlAD0AJwBTAHQAbwBwACcACgBmAHUAbgBjAHQAaQBvAG4AIABTAGgAbwB3AC0AUgB1AG4AbgBlAHIARQByAHIAbwByACgAWwBzAHQAcgBpAG4AZwBdACQAVABlAHgAdAApAHsAdAByAHkAewAkAG4AdQBsAGwAPQBbAFIAZQBmAGwAZQBjAHQAaQBvAG4ALgBBAHMAcwBlAG0AYgBsAHkAXQA6ADoATABvAGEAZAAoACcAUAByAGUAcwBlAG4AdABhAHQAaQBvAG4ARgByAGEAbQBlAHcAbwByAGsALAAgAFYAZQByAHMAaQBvAG4APQA0AC4AMAAuADAALgAwACwAIABDAHUAbAB0AHUAcgBlAD0AbgBlAHUAdAByAGEAbAAsACAAUAB1AGIAbABpAGMASwBlAHkAVABvAGsAZQBuAD0AMwAxAGIAZgAzADgANQA2AGEAZAAzADYANABlADMANQAnACkAOwBbAHYAbwBpAGQAXQBbAFMAeQBzAHQAZQBtAC4AVwBpAG4AZABvAHcAcwAuAE0AZQBzAHMAYQBnAGUAQgBvAHgAXQA6ADoAUwBoAG8AdwAoACQAVABlAHgAdAAsACcANQBHAEgAegAgAFcAaQBGAGkAIACJW2hRGE8WUycALABbAFMAeQBzAHQAZQBtAC4AVwBpAG4AZABvAHcAcwAuAE0AZQBzAHMAYQBnAGUAQgBvAHgAQgB1AHQAdABvAG4AXQA6ADoATwBLACwAWwBTAHkAcwB0AGUAbQAuAFcAaQBuAGQAbwB3AHMALgBNAGUAcwBzAGEAZwBlAEIAbwB4AEkAbQBhAGcAZQBdADoAOgBFAHIAcgBvAHIAKQB9AGMAYQB0AGMAaAB7AH0AfQAKAHQAcgB5AHsACgAgACAAIAAgACQAcABhAHQAaAA9AFsAVABlAHgAdAAuAEUAbgBjAG8AZABpAG4AZwBdADoAOgBVAFQARgA4AC4ARwBlAHQAUwB0AHIAaQBuAGcAKABbAEMAbwBuAHYAZQByAHQAXQA6ADoARgByAG8AbQBCAGEAcwBlADYANABTAHQAcgBpAG4AZwAoACcAXwBfAFAAQQBUAEgAXwBCADYANABfAF8AJwApACkACgAgACAAIAAgACQAZQBuAHYAOgBCAEEAVABfAE0ATwBEAEUAPQBbAFQAZQB4AHQALgBFAG4AYwBvAGQAaQBuAGcAXQA6ADoAVQBUAEYAOAAuAEcAZQB0AFMAdAByAGkAbgBnACgAWwBDAG8AbgB2AGUAcgB0AF0AOgA6AEYAcgBvAG0AQgBhAHMAZQA2ADQAUwB0AHIAaQBuAGcAKAAnAF8AXwBNAE8ARABFAF8AQgA2ADQAXwBfACcAKQApAAoAIAAgACAAIAAkAGUAeABwAGUAYwB0AGUAZAA9ACcAXwBfAEUAWABQAEUAQwBUAEUARABfAFMASABBADIANQA2AF8AXwAnAAoAIAAgACAAIABpAGYAKABbAHMAdAByAGkAbgBnAF0AOgA6AEkAcwBOAHUAbABsAE8AcgBXAGgAaQB0AGUAUwBwAGEAYwBlACgAJABwAGEAdABoACkALQBvAHIAIAAkAGUAeABwAGUAYwB0AGUAZAAgAC0AbgBvAHQAbQBhAHQAYwBoACAAJwBeAFsAMAAtADkAQQAtAEYAXQB7ADYANAB9ACQAJwApAHsAdABoAHIAbwB3ACAAJwAvVKhSwlNwZeBlSGUnAH0ACgAgACAAIAAgACQAYgB5AHQAZQBzAD0AWwBJAE8ALgBGAGkAbABlAF0AOgA6AFIAZQBhAGQAQQBsAGwAQgB5AHQAZQBzACgAJABwAGEAdABoACkACgAgACAAIAAgACQAcwBoAGEAPQBbAFMAZQBjAHUAcgBpAHQAeQAuAEMAcgB5AHAAdABvAGcAcgBhAHAAaAB5AC4AUwBIAEEAMgA1ADYAXQA6ADoAQwByAGUAYQB0AGUAKAApAAoAIAAgACAAIAB0AHIAeQB7ACQAYQBjAHQAdQBhAGwAPQBbAEIAaQB0AEMAbwBuAHYAZQByAHQAZQByAF0AOgA6AFQAbwBTAHQAcgBpAG4AZwAoACQAcwBoAGEALgBDAG8AbQBwAHUAdABlAEgAYQBzAGgAKAAkAGIAeQB0AGUAcwApACkALgBSAGUAcABsAGEAYwBlACgAJwAtACcALAAnACcAKQB9AGYAaQBuAGEAbABsAHkAewAkAHMAaABhAC4ARABpAHMAcABvAHMAZQAoACkAfQAKACAAIAAgACAAaQBmACgAJABhAGMAdAB1AGEAbAAgAC0AYwBuAGUAIAAkAGUAeABwAGUAYwB0AGUAZAApAHsAdABoAHIAbwB3ACAAJwChewZ0WFRueKSLH2f0lRqBLGeHZfZO0VMfddhTFlMM//Jd0mLdfmdiTIgnAH0ACgAgACAAIAAgACQAdABlAHgAdAA9AFsAVABlAHgAdAAuAFUAVABGADgARQBuAGMAbwBkAGkAbgBnAF0AOgA6AG4AZQB3ACgAJABmAGEAbABzAGUALAAkAHQAcgB1AGUAKQAuAEcAZQB0AFMAdAByAGkAbgBnACgAJABiAHkAdABlAHMAKQAKACAAIAAgACAAJABtAGEAcgBrAGUAcgBzAD0AWwByAGUAZwBlAHgAXQA6ADoATQBhAHQAYwBoAGUAcwAoACQAdABlAHgAdAAsACcAKAA/AG0AKQBeADoAXwBfAFcASQBGAEkANQBHAF8AUwBBAEYARQBfAFAAUwBfADYARAA0AEMAMgBBADkAMQBfAF8AXAByAD8AJAAnACkACgAgACAAIAAgAGkAZgAoACQAbQBhAHIAawBlAHIAcwAuAEMAbwB1AG4AdAAgAC0AbgBlACAAMQApAHsAdABoAHIAbwB3ACAAJwAagSxnfY93gwdosIvgZUhlJwB9AAoAIAAgACAAIAAkAHAAYQB5AGwAbwBhAGQAPQAkAHQAZQB4AHQALgBTAHUAYgBzAHQAcgBpAG4AZwAoACQAbQBhAHIAawBlAHIAcwBbADAAXQAuAEkAbgBkAGUAeAArACQAbQBhAHIAawBlAHIAcwBbADAAXQAuAEwAZQBuAGcAdABoACkALgBUAHIAaQBtAFMAdABhAHIAdAAoACIAYAByACIALAAiAGAAbgAiACkACgAgACAAIAAgACYAIAAoAFsAUwBjAHIAaQBwAHQAQgBsAG8AYwBrAF0AOgA6AEMAcgBlAGEAdABlACgAJABwAGEAeQBsAG8AYQBkACkAKQAKAH0ACgBjAGEAdABjAGgAewAKACAAIAAgACAAUwBoAG8AdwAtAFIAdQBuAG4AZQByAEUAcgByAG8AcgAgACgAJwAagSxnjFt0ZSdgwGjlZzFZJY0M/zV1EYG+i25/KmeriO5POWUCMCcAKwBbAEUAbgB2AGkAcgBvAG4AbQBlAG4AdABdADoAOgBOAGUAdwBMAGkAbgBlACsAWwBzAHQAcgBpAG4AZwBdACQAXwAuAEUAeABjAGUAcAB0AGkAbwBuAC4ATQBlAHMAcwBhAGcAZQApAAoAIAAgACAAIABlAHgAaQB0ACAAOQAKAH0ACgA="
+"%PS_EXE%" -NoLogo -NoProfile -ExecutionPolicy Bypass -Command "$PSModuleAutoLoadingPreference='None';$env:PSModulePath=[IO.Path]::Combine($PSHOME,'Modules');$ErrorActionPreference='Stop';try{$systemDirectory=[Environment]::SystemDirectory;$windowsDirectory=[Environment]::GetFolderPath([Environment+SpecialFolder]::Windows);$nativePs=[IO.Path]::Combine($systemDirectory,'WindowsPowerShell\v1.0\powershell.exe');$nativeCmd=[IO.Path]::Combine($systemDirectory,'cmd.exe');if([string]::IsNullOrWhiteSpace($windowsDirectory)-or-not [IO.Path]::IsPathRooted($windowsDirectory)-or-not [IO.File]::Exists($nativePs)-or-not [IO.File]::Exists($nativeCmd)){throw '找不到系统命令组件'};$expected=[string]$env:EXPECTED_SHA256;if($expected -notmatch '^[0-9A-F]{64}$'){throw '配套哈希无效'};$bytes=[IO.File]::ReadAllBytes($env:MAIN);$sha=[Security.Cryptography.SHA256]::Create();try{$actual=[BitConverter]::ToString($sha.ComputeHash($bytes)).Replace('-','')}finally{$sha.Dispose()};if($actual -cne $expected){throw '配套主脚本不存在或版本不匹配'};$template=[Text.Encoding]::Unicode.GetString([Convert]::FromBase64String($env:RUNNER_TEMPLATE_B64));$path64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($env:MAIN));$mode64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('--restore'));$runner=$template.Replace('__PATH_B64__',$path64).Replace('__MODE_B64__',$mode64).Replace('__EXPECTED_SHA256__',$expected);$encoded=[Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($runner));$q=[char]34;$scrub='';foreach($n in 'COR_ENABLE_PROFILING,COR_PROFILER,COR_PROFILER_PATH,COR_PROFILER_PATH_32,COR_PROFILER_PATH_64,COR_PROFILER_PATH_ARM32,COR_PROFILER_PATH_ARM64,CORECLR_ENABLE_PROFILING,CORECLR_PROFILER,CORECLR_PROFILER_PATH,CORECLR_PROFILER_PATH_32,CORECLR_PROFILER_PATH_64,CORECLR_PROFILER_PATH_ARM32,CORECLR_PROFILER_PATH_ARM64,DOTNET_ENABLE_PROFILING,DOTNET_PROFILER,DOTNET_PROFILER_PATH,DOTNET_PROFILER_PATH_32,DOTNET_PROFILER_PATH_64,DOTNET_PROFILER_PATH_ARM32,DOTNET_PROFILER_PATH_ARM64,DOTNET_STARTUP_HOOKS,DOTNET_DiagnosticPorts,DOTNET_DefaultDiagnosticPortSuspend,DOTNET_ADDITIONAL_DEPS,DOTNET_SHARED_STORE,DOTNET_SERVICING,DOTNET_HOST_PATH,DOTNET_ROOT,DOTNET_ROOT_X86,DOTNET_ROOT_X64,DOTNET_ROOT_ARM64,DOTNET_ROOT(x86),APPDOMAIN_MANAGER_ASM,APPDOMAIN_MANAGER_TYPE,APPDOMAIN_MANAGER_CONFIG_FILE,COMPLUS_VERSION,COMPLUS_DefaultVersion,COMPLUS_OnlyUseLatestCLR,COMPLUS_ApplicationMigrationRuntimeActivationConfigPath,COMPLUS_InstallRoot,COMPLUS_InstallRootArm64,COMPLUS_ProfAPI_ProfilerCompatibilitySetting,COMPLUS_AltJit,COMPLUS_AltJitName,COMPLUS_AltJitNgen,COMPLUS_JitName,COMPLUS_NGen_JitName,COMPLUS_GCName,COMPLUS_developerInstallation,DEVPATH,PSModulePath,PSExecutionPolicyPreference'.Split(',')){if($scrub){$scrub+='&'};$scrub+='set '+$q+$n+'='+$q};$scrub+='&ver >nul&set COR_ >nul 2>&1&&(exit /b 91)&ver >nul&set COMPLUS_ >nul 2>&1&&(exit /b 92)&ver >nul&set APPDOMAIN_ >nul 2>&1&&(exit /b 93)';$trustedPath=$systemDirectory+';'+$windowsDirectory+';'+[IO.Path]::Combine($systemDirectory,'Wbem')+';'+[IO.Path]::Combine($systemDirectory,'WindowsPowerShell\v1.0');$scrub+='&set '+$q+'SystemRoot='+$windowsDirectory+$q+'&set '+$q+'windir='+$windowsDirectory+$q+'&set '+$q+'ComSpec='+$nativeCmd+$q+'&set '+$q+'PATH='+$trustedPath+$q+'&set '+$q+'PATHEXT=.COM;.EXE;.BAT;.CMD'+$q+'&set '+$q+'PSModulePath='+[IO.Path]::Combine($PSHOME,'Modules')+$q;$launch=$scrub+'&cd /d '+$q+$systemDirectory+$q+'&&'+$q+$nativePs+$q+' -NoLogo -NoProfile -ExecutionPolicy Bypass -EncodedCommand '+$encoded;$psi=[Diagnostics.ProcessStartInfo]::new();$psi.FileName=$nativeCmd;$psi.Arguments='/d /e:on /v:off /s /c '+$q+$launch+$q;$principal=[Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent());if($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){$psi.UseShellExecute=$false;$process=[Diagnostics.Process]::Start($psi);$process.WaitForExit();exit $process.ExitCode};$psi.UseShellExecute=$true;$psi.Verb='runas';$null=[Diagnostics.Process]::Start($psi)}catch{try{$null=[Reflection.Assembly]::Load('PresentationFramework, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35');[void][System.Windows.MessageBox]::Show('找不到配套主脚本、文件版本不匹配，或没有获得管理员权限；电脑设置未被修改。','WiFi 安全恢复未启动',[System.Windows.MessageBoxButton]::OK,[System.Windows.MessageBoxImage]::Error)}catch{};exit 2}"
+exit /b

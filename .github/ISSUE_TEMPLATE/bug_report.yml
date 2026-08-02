@@ -1,0 +1,86 @@
+name: Bug report
+description: Report a reproducible problem in the latest published Release.
+title: "[Bug]: "
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report security vulnerabilities here. Use the private link in SECURITY.md. Remove SSIDs, usernames, IP addresses, MAC addresses and full PnP instance IDs.
+  - type: input
+    id: version
+    attributes:
+      label: Release version
+      description: Use a published tag such as v4.1.0.
+      placeholder: v4.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: hashes
+    attributes:
+      label: BAT SHA-256 values
+      description: Paste only the two 64-character Hash field values from the same Release; do not paste paths or the full Get-FileHash output.
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows edition, build and display language
+      placeholder: Windows 11 24H2, build ..., zh-CN
+    validations:
+      required: true
+  - type: input
+    id: adapter
+    attributes:
+      label: WiFi adapter and driver version
+      description: Do not include the full device instance ID.
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Failure stage
+      options:
+        - Before UAC
+        - Adapter detection
+        - Preferred-band planning
+        - Power planning
+        - Before-speed sample
+        - Device write or restart
+        - Verification or rollback
+        - After-speed sample or result dialog
+        - Emergency restore
+        - Unknown
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Include what you expected and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: recovery
+    attributes:
+      label: Recovery result
+      description: State whether WiFi reconnected and whether emergency restore succeeded.
+    validations:
+      required: true
+  - type: textarea
+    id: sanitized_log
+    attributes:
+      label: Sanitized result text
+      description: Optional. Redact all network and device identifiers before pasting.
+      render: text
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmation
+      options:
+        - label: I used both unchanged BAT files from the same published Release.
+          required: true
+        - label: I removed SSIDs and other personal/device identifiers.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true
