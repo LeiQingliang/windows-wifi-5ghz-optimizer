@@ -46,4 +46,4 @@ This source tag was not published as a GitHub Release. Version 4.1.1 supersedes 
 
 [Unreleased]: https://github.com/LeiQingliang/windows-wifi-5ghz-optimizer/compare/v4.1.1...HEAD
 [4.1.1]: https://github.com/LeiQingliang/windows-wifi-5ghz-optimizer/releases/tag/v4.1.1
-[4.1.0]: https://github.com/LeiQingliang/windows-wifi-5ghz-optimizer/releases/tag/v4.1.0
+[4.1.0]: https://github.com/LeiQingliang/windows-wifi-5ghz-optimizer/tree/v4.1.0
