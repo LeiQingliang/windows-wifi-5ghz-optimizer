@@ -11,8 +11,8 @@ body:
     id: version
     attributes:
       label: Release version
-      description: Use a published tag such as v4.1.0.
-      placeholder: v4.1.0
+      description: Use a published tag such as v4.1.1.
+      placeholder: v4.1.1
     validations:
       required: true
   - type: textarea
