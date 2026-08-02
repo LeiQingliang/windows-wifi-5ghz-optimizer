@@ -89,14 +89,14 @@ Get-FileHash .\WiFi_5GHz_OneClick_Optimizer.bat -Algorithm SHA256
 Get-FileHash .\WiFi_5GHz_Emergency_Restore.bat -Algorithm SHA256
 ```
 
-Official `v4.1.0` hashes:
+Official `v4.1.1` hashes:
 
 ```text
 AA49F19C12F71CAE92A016BEA0E390519F107FAC7E1679EBCB487BB5592135A1 *WiFi_5GHz_OneClick_Optimizer.bat
 09BAECC2010972F5D6D73F8689F85807A77C1BB8981AB7B604E40B5A8FC477A9 *WiFi_5GHz_Emergency_Restore.bat
 ```
 
-Also compare with `SHA256SUMS.txt` from the same Release; use `RELEASE-ASSETS-SHA256.txt` for the ZIP and every payload asset. Official versions use GitHub immutable Releases; with GitHub CLI installed, run `gh release verify v4.1.0 -R LeiQingliang/windows-wifi-5ghz-optimizer` to verify the release attestation. The BAT files are not currently publisher-signed. A hash detects changed bytes, but it helps authenticate origin only when obtained independently from a trusted page or immutable-release attestation.
+Also compare with `SHA256SUMS.txt` from the same Release; use `RELEASE-ASSETS-SHA256.txt` for the ZIP and every payload asset. Official versions use GitHub immutable Releases; with GitHub CLI installed, run `gh release verify v4.1.1 -R LeiQingliang/windows-wifi-5ghz-optimizer` to verify the release attestation. The BAT files are not currently publisher-signed. A hash detects changed bytes, but it helps authenticate origin only when obtained independently from a trusted page or immutable-release attestation.
 
 ## FAQ
 

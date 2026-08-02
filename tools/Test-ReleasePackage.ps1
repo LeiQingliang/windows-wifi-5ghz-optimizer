@@ -18,7 +18,7 @@ try {
     [void][IO.Directory]::CreateDirectory($secondRoot)
     $result = & (Join-Path $PSScriptRoot 'New-ReleasePackage.ps1') -OutputDirectory $firstRoot
     $second = & (Join-Path $PSScriptRoot 'New-ReleasePackage.ps1') -OutputDirectory $secondRoot
-    Assert-True ([string]$result.Version -ceq '4.1.0') 'Package version is incorrect.'
+    Assert-True ([string]$result.Version -ceq '4.1.1') 'Package version is incorrect.'
     Assert-True ([string]$second.Version -ceq [string]$result.Version) 'Repeated package version is inconsistent.'
     foreach ($path in @([string]$result.ZipPath, [string]$result.NotesPath, [string]$result.AssetChecksumsPath)) {
         Assert-True (Test-Path -LiteralPath $path -PathType Leaf) ('Package output is missing: ' + $path)

@@ -27,6 +27,20 @@ Assert-True ($workflow -notmatch '(?i)dist[/\\].*\.bat|runas|Start-Process|Invok
 Assert-True ($workflow -notmatch '(?i)ReadOnly-WifiCompatibility|ReadOnly-ModernStandby') 'Manual hardware probes must not run in hosted CI.'
 
 Assert-True ($publisher.Contains("`$canonicalOrigin = 'https://github.com/LeiQingliang/windows-wifi-5ghz-optimizer.git'") -and $publisher.Contains('if ($originUrl -cne $canonicalOrigin)') -and $publisher -notmatch '\$originUrl\s+-[^\r\n]*match') 'Publisher must require the exact canonical GitHub origin URL.'
+$nativeInvokerMatch = [regex]::Match($publisher, "(?s)(?<definition>function Invoke-NativeChecked \{.*?\r?\n\})\r?\n\r?\nfunction Get-NativeText")
+Assert-True $nativeInvokerMatch.Success 'Publisher native invocation function could not be isolated for testing.'
+Invoke-Expression $nativeInvokerMatch.Groups['definition'].Value
+$nativeFixture = Join-Path $repositoryRoot 'tests\fixtures\native_stderr_fixture.bat'
+$preferenceBeforeFixture = $ErrorActionPreference
+$nativeSuccess = Invoke-NativeChecked -FilePath $nativeFixture -Arguments @('0')
+Assert-True ($nativeSuccess.ExitCode -eq 0 -and $nativeSuccess.Output.Contains('NATIVE_STDOUT') -and $nativeSuccess.Output.Contains('NATIVE_STDERR')) 'Publisher must capture successful native stdout and stderr without terminating.'
+Assert-True ($ErrorActionPreference -ceq $preferenceBeforeFixture) 'Publisher native invocation must restore the caller error preference.'
+$nativeAllowedFailure = Invoke-NativeChecked -FilePath $nativeFixture -Arguments @('9') -AllowFailure
+Assert-True ($nativeAllowedFailure.ExitCode -eq 9 -and $nativeAllowedFailure.Output.Contains('NATIVE_STDERR')) 'Publisher must return an explicitly allowed native failure and its stderr.'
+$nativeFailureStopped = $false
+try { [void](Invoke-NativeChecked -FilePath $nativeFixture -Arguments @('7')) }
+catch { $nativeFailureStopped = $_.Exception.Message.Contains('exit code 7') }
+Assert-True $nativeFailureStopped 'Publisher must stop on a nonzero native exit code unless failure is explicitly allowed.'
 Assert-True ($publisher -match "'GH_HOST'.+'GH_TOKEN'.+'GITHUB_TOKEN'.+'GH_ENTERPRISE_TOKEN'.+'GH_CONFIG_DIR'" -and $publisher -match "'api', '--hostname', 'github\.com', 'user'" -and $publisher -match "authenticatedLogin -cne 'LeiQingliang'" -and $publisher -match "qualifiedRepository = 'github\.com/'") 'Publisher must reject GitHub CLI environment overrides and pin the host and account.'
 Assert-True ($publisher -match 'origin/main' -and $publisher -match 'refs/tags/' -and $publisher -match "cat-file.+-t") 'Publisher must bind an annotated tag to origin/main.'
 Assert-True ($publisher -match 'git/ref/tags/' -and $publisher -match 'git/tags/' -and $publisher -match 'githubTagObject\.object\.sha -cne \$head') 'Publisher must independently verify the annotated tag target through the GitHub API.'

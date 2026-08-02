@@ -91,14 +91,14 @@ Get-FileHash .\WiFi_5GHz_OneClick_Optimizer.bat -Algorithm SHA256
 Get-FileHash .\WiFi_5GHz_Emergency_Restore.bat -Algorithm SHA256
 ```
 
-`v4.1.0` 的正式哈希：
+`v4.1.1` 的正式哈希：
 
 ```text
 AA49F19C12F71CAE92A016BEA0E390519F107FAC7E1679EBCB487BB5592135A1 *WiFi_5GHz_OneClick_Optimizer.bat
 09BAECC2010972F5D6D73F8689F85807A77C1BB8981AB7B604E40B5A8FC477A9 *WiFi_5GHz_Emergency_Restore.bat
 ```
 
-应同时对照同一 Release 的 `SHA256SUMS.txt`；ZIP 及全部载荷资产可对照 `RELEASE-ASSETS-SHA256.txt`。正式版本启用 GitHub 不可变 Release；安装 GitHub CLI 后还可运行 `gh release verify v4.1.0 -R LeiQingliang/windows-wifi-5ghz-optimizer` 验证发布证明。BAT 当前没有发布者数字签名；哈希能发现字节变化，但只有从可信页面独立获得的哈希或不可变发布证明才能帮助确认来源。
+应同时对照同一 Release 的 `SHA256SUMS.txt`；ZIP 及全部载荷资产可对照 `RELEASE-ASSETS-SHA256.txt`。正式版本启用 GitHub 不可变 Release；安装 GitHub CLI 后还可运行 `gh release verify v4.1.1 -R LeiQingliang/windows-wifi-5ghz-optimizer` 验证发布证明。BAT 当前没有发布者数字签名；哈希能发现字节变化，但只有从可信页面独立获得的哈希或不可变发布证明才能帮助确认来源。
 
 ## 常见问题
 

@@ -11,7 +11,7 @@ function Assert-True([bool]$Condition, [string]$Message) {
 }
 
 try {
-    $result = & (Join-Path $PSScriptRoot 'Build-Release.ps1') -SourceDirectory (Join-Path $repositoryRoot 'src') -OutputDirectory $temporaryDirectory -Version '4.1.0'
+    $result = & (Join-Path $PSScriptRoot 'Build-Release.ps1') -SourceDirectory (Join-Path $repositoryRoot 'src') -OutputDirectory $temporaryDirectory -Version '4.1.1'
     foreach ($name in @('WiFi_5GHz_OneClick_Optimizer.bat', 'WiFi_5GHz_Emergency_Restore.bat', 'release-manifest.json', 'SHA256SUMS.txt')) {
         $expected = [IO.File]::ReadAllBytes((Join-Path $expectedDirectory $name))
         $actual = [IO.File]::ReadAllBytes((Join-Path $temporaryDirectory $name))
